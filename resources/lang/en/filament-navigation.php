@@ -25,6 +25,7 @@ return [
         'empty' => 'No items.',
         'add-item' => 'Add item',
         'add-child' => 'Add child',
+        'toggle-children' => 'Toggle children',
         'move-up' => 'Move up',
         'move-down' => 'Move down',
         'indent' => 'Indent',

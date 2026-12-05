@@ -52,7 +52,7 @@ class UniqueTranslationRule implements DataAwareRule, ValidationRule
         ) {
             $fail(
                 __(
-                    'This :attribute already exists in the selected language: :locale',
+                    'zeus-sky::cms.validation.unique_translation',
                     [
                         'attribute' => $column,
                         'locale' => strtoupper($locale),

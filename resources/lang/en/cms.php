@@ -28,6 +28,9 @@ return [
         'clear_search_result' => 'Clear',
         'related_posts' => 'Related Posts',
         'no_posts_found' => 'No posts found',
+        'read_more' => 'Read more',
+        'authors' => 'Authors',
+        'created_posts' => 'Created :count Posts',
         'status' => [
             'Publish' => 'Publish',
             'Future' => 'Future',
@@ -44,6 +47,7 @@ return [
         'visibility' => 'Visibility',
         'image' => 'Image',
         'tags' => 'Tags',
+        'avatar' => 'Avatar',
     ],
     'page' => [
         'Label' => 'Page',
@@ -67,6 +71,7 @@ return [
         'send' => 'Password Send',
         'recent_post' => 'Recent Post',
         'search' => 'search',
+        'children_pages' => 'Children Pages',
     ],
     'library' => [
         'label' => 'Library',
@@ -90,6 +95,7 @@ return [
         'file' => 'File',
         'video' => 'Video',
         'show_file' => 'Show File',
+        'video_not_supported' => 'Your browser does not support HTML video.',
     ],
     'faq' => [
         'title' => 'FAQ',
@@ -120,5 +126,8 @@ return [
         'libraries_description' => 'Libraries',
         'faq_title' => 'FAQ',
         'faq_description' => 'FAQs',
+    ],
+    'validation' => [
+        'unique_translation' => 'This :attribute already exists in the selected language: :locale',
     ],
 ];

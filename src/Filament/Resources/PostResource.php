@@ -97,7 +97,7 @@ class PostResource extends SkyResource
                                     ->unique()
                                     ->required()
                                     ->maxLength(255)
-                                    ->label(__('zeus-sky::cms.post.slug')),
+                                    ->label(__('zeus-sky::cms.post.post_slug')),
                             ]),
 
                         Tab::make(__('zeus-sky::cms.common.tags'))

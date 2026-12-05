@@ -81,7 +81,7 @@ class SkyServiceProvider extends PackageServiceProvider
 
             SkyPlugin::get()
                 ->itemType(
-                    __('zeus-sky::cms.post.link'),
+                    __('zeus-sky::cms.post.post_link'),
                     [
                         Select::make('post_id')
                             ->label(__('zeus-sky::cms.post.select_post'))
@@ -93,7 +93,7 @@ class SkyServiceProvider extends PackageServiceProvider
                     'post_link'
                 )
                 ->itemType(
-                    __('zeus-sky::cms.page.link'),
+                    __('zeus-sky::cms.page.page_link'),
                     [
                         Select::make('page_id')
                             ->label(__('zeus-sky::cms.page.select_page'))

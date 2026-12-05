@@ -28,6 +28,9 @@ return [
         'clear_search_result' => 'مسح',
         'related_posts' => 'مقالات ذات صلة',
         'no_posts_found' => 'لم يتم العثور على مقالات',
+        'read_more' => 'اقرأ المزيد',
+        'authors' => 'المؤلفون',
+        'created_posts' => 'أنشأ :count مقالاً',
         'status' => [
             'Publish' => 'منشور',
             'Future' => 'مجدول',
@@ -44,6 +47,7 @@ return [
         'visibility' => 'الظهور',
         'image' => 'الصورة',
         'tags' => 'الوسوم',
+        'avatar' => 'الصورة الشخصية',
     ],
     'page' => [
         'Label' => 'صفحة',
@@ -67,6 +71,7 @@ return [
         'send' => 'إرسال كلمة المرور',
         'recent_post' => 'أحدث المقالات',
         'search' => 'بحث',
+        'children_pages' => 'الصفحات الفرعية',
     ],
     'library' => [
         'label' => 'مكتبة',
@@ -90,6 +95,7 @@ return [
         'file' => 'ملف',
         'video' => 'فيديو',
         'show_file' => 'عرض الملف',
+        'video_not_supported' => 'متصفحك لا يدعم تشغيل الفيديو.',
     ],
     'faq' => [
         'title' => 'الأسئلة الشائعة',
@@ -120,5 +126,8 @@ return [
         'libraries_description' => 'المكتبات',
         'faq_title' => 'الأسئلة الشائعة',
         'faq_description' => 'الأسئلة الشائعة',
+    ],
+    'validation' => [
+        'unique_translation' => 'قيمة :attribute موجودة بالفعل في اللغة المحددة: :locale',
     ],
 ];

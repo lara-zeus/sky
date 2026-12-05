@@ -21,7 +21,7 @@
                 @endif
             </div>
             <x-filament::button type="submit">
-                {{ __('zeus-sky::cms.post.send') }}
+                {{ __('zeus-sky::cms.page.send') }}
             </x-filament::button>
         </form>
     </x-filament::section>

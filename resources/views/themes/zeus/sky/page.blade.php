@@ -40,7 +40,7 @@
                 </p>
             </div>
             <a href="#" class="flex items-center gap-2">
-                <img src="{{ \Filament\Facades\Filament::getUserAvatarUrl($post->author) }}" alt="avatar" class="object-cover w-10 h-10 rounded-full sm:block">
+                <img src="{{ \Filament\Facades\Filament::getUserAvatarUrl($post->author) }}" alt="{{ __('zeus-sky::cms.common.avatar') }}" class="object-cover w-10 h-10 rounded-full sm:block">
                 <h1 class="font-bold text-gray-700 dark:text-gray-100 hover:underline">{{ $post->author->name ?? '' }}</h1>
             </a>
         </div>
@@ -51,7 +51,7 @@
 
         @if(!$children->isEmpty())
             <div class="py-6 flex flex-col mt-4 gap-4">
-                <h1 class="text-xl font-bold text-gray-700 dark:text-gray-100 md:text-2xl">children pages</h1>
+                <h1 class="text-xl font-bold text-gray-700 dark:text-gray-100 md:text-2xl">{{ __('zeus-sky::cms.page.children_pages') }}</h1>
 
                 <div class="grid grid-cols-3 gap-4">
                     @foreach($children as $post)

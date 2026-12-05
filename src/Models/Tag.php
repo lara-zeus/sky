@@ -75,6 +75,7 @@ class Tag extends \Spatie\Tags\Tag
         $locale = $locale ?? static::getLocale();
 
         return static::query()
+            /** @phpstan-ignore argument.type */
             ->where("slug->{$locale}", $slug)
             ->where('type', $type)
             ->first();

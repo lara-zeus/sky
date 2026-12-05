@@ -2,6 +2,15 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.1.2 - 2026-12-05
+
+### What's Changed
+
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/284
+* fix(lang): sync Arabic translations with English by @atmonshi in https://github.com/lara-zeus/sky/pull/285
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.1.1...v5.1.2
+
 ## v5.0.1 - 2026-04-29
 
 ### What's Changed
@@ -377,6 +386,7 @@ in your panel provider you can hide any resource from the side nav
 
 
 
+
 ```
 for more check out the docs:
 https://larazeus.com/docs/sky/v3/getting-started/configuration
@@ -454,6 +464,7 @@ Since [tiptap editor](https://github.com/awcodes/filament-tiptap-editor) still i
     'Tag' => \LaraZeus\Sky\Models\Tag::class,
     'Library' => \LaraZeus\Sky\Models\Library::class,
 ])
+
 
 
 
@@ -546,11 +557,13 @@ Make sure to add this to your config:
 
 
 
+
 ```
 You can copy that class and create your own parser, too, then add it to the array, and Sky will loop them all.
 
 ```I
 Of course, it will be visible only if you install Sky with Bolt :)
+
 
 
 
@@ -650,7 +663,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 - @leekaimun made their first contribution in https://github.com/lara-zeus/sky/pull/61
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.5...2.3.6
 ## 2.3.5 - 2022-11-11
-
 ### What's Changed
 
 - Add prose classes by @atmonshi in https://github.com/lara-zeus/sky/pull/60

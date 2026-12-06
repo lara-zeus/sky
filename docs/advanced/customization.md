@@ -51,4 +51,4 @@ the navigation plugin was originally created by [ryangjchandler](https://github.
 
 ## themes
 
-you can create any frontend themes you want, checkout @zeus Artemis for more
+you can create any frontend themes you want.

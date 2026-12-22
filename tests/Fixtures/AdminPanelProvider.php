@@ -17,7 +17,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->plugins([
                 SkyPlugin::make(),
-                SpatieTranslatablePlugin::make(),
+                SpatieTranslatablePlugin::make()->defaultLocales(['en']),
             ]);
     }
 }

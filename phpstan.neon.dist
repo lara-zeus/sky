@@ -14,3 +14,6 @@ parameters:
             identifier: missingType.iterableValue
         -
             identifier: missingType.generics
+        -
+            message: '#^Call to an undefined method Illuminate\\View\\View::layout\(\)\.$#'
+            reportUnmatched: false

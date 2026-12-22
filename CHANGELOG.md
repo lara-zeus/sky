@@ -2,6 +2,14 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.2.1 - 2026-12-22
+
+### What's Changed
+
+* fix: enforce published_at visibility and hide field unless status is future by @atmonshi in https://github.com/lara-zeus/sky/pull/290
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.2.0...v5.2.1
+
 ## v5.2.0 - 2026-12-22
 
 ### What's Changed
@@ -688,7 +696,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 ### What's Changed
 - Add prose classes by @atmonshi in https://github.com/lara-zeus/sky/pull/60
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.4...2.3.5
-
 ## 2.3.4 - 2022-11-08
 
 ### What's Changed

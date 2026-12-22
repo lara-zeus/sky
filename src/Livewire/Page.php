@@ -15,13 +15,12 @@ class Page extends Component
         $this->page = config('zeus-sky.models.Post')::query()
             ->page()
             ->where('slug', $slug)
-            ->whereDate('published_at', '<=', now())
             ->firstOrFail();
     }
 
     public function render(): View
     {
-        if ($this->page->status->value !== 'publish' && ! $this->page->require_password) {
+        if (! $this->page->isPublished() && ! $this->page->require_password) {
             abort_if(! auth()->check(), 404);
             abort_if($this->page->user_id !== auth()->user()->id, 401);
         }
@@ -40,7 +39,7 @@ class Page extends Component
                 'children' => config('zeus-sky.models.Post')::with('parent')
                     ->where('parent_id', $this->page->id)
                     ->where('status', 'publish')
-                    ->whereDate('published_at', '<=', now())
+                    ->where('published_at', '<=', now())
                     ->get(),
             ])
             ->layout(config('zeus.layout'));

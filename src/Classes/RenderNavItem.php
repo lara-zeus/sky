@@ -14,7 +14,7 @@ class RenderNavItem
         if ($item['type'] === 'page-link' || $item['type'] === 'page_link') {
             /** @var class-string<Post> $postModel */
             $postModel = SkyPlugin::get()->getModel('Post');
-            $page = $postModel::page()->whereDate('published_at', '<=', now())->find($item['data']['page_id']) ?? '';
+            $page = $postModel::page()->where('published_at', '<=', now())->find($item['data']['page_id']) ?? '';
             $activeClass = (request()->routeIs('page', $page)) ? $color : 'border-transparent';
 
             return '<a class="' . $class . ' ' . $activeClass . '"

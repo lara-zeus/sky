@@ -14,7 +14,7 @@ trait PostScope
         return $query->where('post_type', 'post')
             ->whereNotNull('sticky_until')
             ->whereDate('sticky_until', '>=', now())
-            ->whereDate('published_at', '<=', now());
+            ->where('published_at', '<=', now());
     }
 
     /**
@@ -25,7 +25,7 @@ trait PostScope
         return $query->where('post_type', 'post')->where(function ($q) {
             return $q->whereDate('sticky_until', '<=', now())->orWhereNull('sticky_until');
         })
-            ->whereDate('published_at', '<=', now());
+            ->where('published_at', '<=', now());
     }
 
     /**
@@ -35,7 +35,7 @@ trait PostScope
     {
         return $query->where('post_type', 'post')
             ->where('status', 'publish')
-            ->whereDate('published_at', '<=', now());
+            ->where('published_at', '<=', now());
     }
 
     /**

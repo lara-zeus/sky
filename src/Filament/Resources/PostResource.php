@@ -132,6 +132,12 @@ class PostResource extends SkyResource
                                     ->label(__('zeus-sky::cms.post.published_at'))
                                     ->required()
                                     ->native(false)
+                                    ->dehydrated()
+                                    ->visible(function (Get $get): bool {
+                                        $status = $get('status');
+
+                                        return ($status instanceof BackedEnum ? $status->value : $status) === 'future';
+                                    })
                                     ->default(now()),
 
                                 DateTimePicker::make('sticky_until')
@@ -191,7 +197,7 @@ class PostResource extends SkyResource
                     ->sortable(['status'])
                     ->searchable(['status'])
                     ->toggleable()
-                    ->tooltip(fn (Post $record): string => $record->published_at->format('Y/m/d | H:i A'))
+                    ->tooltip(fn (Post $record): ?string => $record->published_at?->format('Y/m/d | H:i A'))
                     ->description(fn ($record) => optional($record->published_at)->diffForHumans()),
 
                 SpatieTagsColumn::make('tags')

@@ -139,6 +139,12 @@ class PageResource extends SkyResource
                             DateTimePicker::make('published_at')
                                 ->label(__('zeus-sky::cms.page.published_at'))
                                 ->required()
+                                ->dehydrated()
+                                ->visible(function (Get $get): bool {
+                                    $status = $get('status');
+
+                                    return ($status instanceof BackedEnum ? $status->value : $status) === 'future';
+                                })
                                 ->default(now()),
                         ]),
                     Tab::make(__('zeus-sky::cms.common.image'))
@@ -191,7 +197,7 @@ class PageResource extends SkyResource
                     ->sortable(['status'])
                     ->searchable(['status'])
                     ->toggleable()
-                    ->tooltip(fn (Post $record): string => $record->published_at->format('Y/m/d | H:i A'))
+                    ->tooltip(fn (Post $record): ?string => $record->published_at?->format('Y/m/d | H:i A'))
                     ->description(fn ($record) => optional($record->published_at)->diffForHumans()),
             ])
             ->defaultSort('id', 'desc')

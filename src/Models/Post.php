@@ -22,7 +22,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $title
  * @property string | array<mixed> | null $content
  * @property string | null $description
- * @property Carbon $published_at
+ * @property Carbon | null $published_at
  * @property PostStatus $status
  * @property string $slug
  * @property string $post_type
@@ -116,6 +116,13 @@ class Post extends Model implements HasMedia
         return Attribute::make(
             get: fn () => $this->status->value === 'private' && $this->password !== null,
         );
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->status->value === 'publish'
+            && $this->published_at !== null
+            && $this->published_at->lte(now());
     }
 
     public function getContent(): string

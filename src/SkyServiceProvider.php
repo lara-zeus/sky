@@ -101,7 +101,7 @@ class SkyServiceProvider extends PackageServiceProvider
                             ->options(
                                 $postModel::query()
                                     ->page()
-                                    ->whereDate('published_at', '<=', now())
+                                    ->where('published_at', '<=', now())
                                     ->pluck('title', 'id')
                             ),
                     ],

@@ -336,4 +336,66 @@ it('renders published post and enforces author ownership on unpublished posts an
 
     Livewire::test(Page::class, ['slug' => $draftPage->slug])
         ->assertUnauthorized();
+
+    $author = User::find(1);
+    actingAs($author);
+
+    Livewire::test(PostComponent::class, ['slug' => $draftPost->slug])
+        ->assertOk()
+        ->assertSee('Author Draft Post');
+
+    Livewire::test(Page::class, ['slug' => $draftPage->slug])
+        ->assertOk()
+        ->assertSee('Author Draft Page');
 });
+
+it('blocks anonymous visitors from viewing non-published pages without a password', function (string $status): void {
+    $pageRecord = Post::create([
+        'user_id' => 1,
+        'title' => "Unpublished Page {$status}",
+        'slug' => "unpublished-page-{$status}",
+        'content' => 'Hidden page content',
+        'post_type' => 'page',
+        'status' => $status,
+        'published_at' => now()->subDay(),
+    ]);
+
+    Livewire::test(Page::class, ['slug' => $pageRecord->slug])
+        ->assertNotFound();
+})->with(['draft', 'private', 'future', 'pending', 'auto']);
+
+it('blocks guests and non-authors from viewing published posts and pages with future published_at while allowing the author', function (string $postType): void {
+    $futureRecord = Post::create([
+        'user_id' => 1,
+        'title' => "Scheduled {$postType}",
+        'slug' => "scheduled-{$postType}",
+        'content' => 'Scheduled content',
+        'post_type' => $postType,
+        'status' => 'publish',
+        'published_at' => now()->addHour(),
+    ]);
+
+    $component = $postType === 'page' ? Page::class : PostComponent::class;
+
+    Livewire::test($component, ['slug' => $futureRecord->slug])
+        ->assertNotFound();
+
+    $otherUser = User::forceCreate([
+        'id' => 2,
+        'name' => 'Other User',
+        'email' => 'other@example.com',
+        'password' => 'secret',
+    ]);
+
+    actingAs($otherUser);
+
+    Livewire::test($component, ['slug' => $futureRecord->slug])
+        ->assertUnauthorized();
+
+    $author = User::find(1);
+    actingAs($author);
+
+    Livewire::test($component, ['slug' => $futureRecord->slug])
+        ->assertOk()
+        ->assertSee("Scheduled {$postType}");
+})->with(['post', 'page']);

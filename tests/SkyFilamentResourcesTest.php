@@ -171,6 +171,20 @@ it('renders PostResource and PageResource pages', function (): void {
     Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])->assertOk();
 });
 
+it('shows published_at field only when status is future in PostResource and PageResource forms', function (string $componentClass): void {
+    Livewire::test($componentClass)
+        ->assertFormFieldHidden('published_at')
+        ->fillForm(['status' => 'future'])
+        ->assertFormFieldVisible('published_at')
+        ->fillForm(['status' => 'draft'])
+        ->assertFormFieldHidden('published_at')
+        ->fillForm(['status' => 'publish'])
+        ->assertFormFieldHidden('published_at');
+})->with([
+    'post' => CreatePost::class,
+    'page' => CreatePage::class,
+]);
+
 it('renders LibraryResource, TagResource, and NavigationResource pages', function (): void {
     $library = Library::create(['slug' => 'lib-1', 'title' => 'Lib 1', 'type' => 'FILE']);
     $tag = Tag::findOrCreate('Tag 1', 'category');

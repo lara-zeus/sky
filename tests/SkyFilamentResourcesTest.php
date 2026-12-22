@@ -1,7 +1,6 @@
 <?php
 
 use Filament\Facades\Filament;
-use Filament\Panel;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Schema;
@@ -34,7 +33,6 @@ use LaraZeus\Sky\Models\Library;
 use LaraZeus\Sky\Models\Navigation;
 use LaraZeus\Sky\Models\Post;
 use LaraZeus\Sky\Models\Tag;
-use LaraZeus\Sky\SkyPlugin;
 use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use Livewire\Livewire;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -42,17 +40,13 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use function Pest\Laravel\actingAs;
 
 beforeEach(function (): void {
-
-    $panel = Panel::make()
-        ->id('admin')
-        ->path('admin')
-        ->default()
-        ->plugins([
-            SkyPlugin::make(),
-            SpatieTranslatablePlugin::make(),
-        ]);
-    Filament::registerPanel($panel);
+    $panel = Filament::getPanel('admin');
     Filament::setCurrentPanel($panel);
+    if ($panel->hasPlugin('spatie-translatable')) {
+        /** @var SpatieTranslatablePlugin $translatable */
+        $translatable = $panel->getPlugin('spatie-translatable');
+        $translatable->defaultLocales(['en']);
+    }
 
     config()->set('media-library.media_model', Media::class);
     config()->set('auth.providers.users.model', User::class);

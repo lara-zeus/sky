@@ -53,8 +53,12 @@ class migrateCommand extends Command
         }
     }
 
-    public function isJson(string $string): bool
+    public function isJson(mixed $string): bool
     {
+        if (! is_string($string)) {
+            return false;
+        }
+
         json_decode($string);
 
         return json_last_error() === JSON_ERROR_NONE;

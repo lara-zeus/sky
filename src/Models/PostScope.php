@@ -43,7 +43,8 @@ trait PostScope
      */
     public function scopeRelated(Builder $query, Post $post): Builder
     {
-        return $query->where('post_type', 'post')
+        return $query->published()
+            ->where('id', '!=', $post->id)
             ->withAnyTags($post->tags->pluck('name')->toArray(), 'category');
     }
 

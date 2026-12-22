@@ -130,7 +130,11 @@ class PageResource extends SkyResource
 
                             TextInput::make('password')
                                 ->label(__('zeus-sky::cms.page.password'))
-                                ->visible(fn (Get $get): bool => $get('status') === 'private'),
+                                ->visible(function (Get $get): bool {
+                                    $status = $get('status');
+
+                                    return ($status instanceof BackedEnum ? $status->value : $status) === 'private';
+                                }),
 
                             DateTimePicker::make('published_at')
                                 ->label(__('zeus-sky::cms.page.published_at'))

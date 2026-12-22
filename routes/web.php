@@ -29,22 +29,25 @@ Route::domain(config('zeus-sky.domain'))
                 });
         }
 
-        /*Route::post('passwordConfirmation/{slug}', function ($slug) {
-            // convert to LW todo
-            $post = SkyPlugin::get()->getModel('Post')::query()
+        Route::post('passwordConfirmation/{slug}', function (string $slug) {
+            $validated = request()->validate([
+                'password' => ['required', 'string'],
+            ]);
+
+            $post = config('zeus-sky.models.Post')::query()
                 ->where('slug', $slug)
-                ->where('password', request('password'))
+                ->whereNotNull('password')
                 ->first();
 
-            if ($post !== null) {
-                request()->session()->put($slug.'-'.request('password'), request('password'));
+            if ($post !== null && hash_equals((string) $post->password, $validated['password'])) {
+                request()->session()->put($slug . '-' . $validated['password'], $validated['password']);
 
                 return redirect()->route($post->post_type, ['slug' => $post->slug]);
             }
 
             return redirect()->back()->with('status', __('sorry, the password incorrect!'));
         })
-            ->name('passwordConfirmation');*/
+            ->name('passwordConfirmation');
 
         Route::get('/', Posts::class)->name('blogs');
         Route::get(config('zeus-sky.uri.post') . '/{slug}', Post::class)->name('post');

@@ -21,7 +21,7 @@ use Spatie\Translatable\HasTranslations;
 /**
  * @property string $title
  * @property string | array<mixed> | null $content
- * @property string $description
+ * @property string | null $description
  * @property Carbon $published_at
  * @property PostStatus $status
  * @property string $slug

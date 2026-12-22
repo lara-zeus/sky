@@ -24,6 +24,7 @@ class Posts extends Component
 
         $pages = config('zeus-sky.models.Post')::query()
             ->page()
+            ->where('status', 'publish')
             ->whereDate('published_at', '<=', now())
             ->search($search)
             ->with(['tags', 'author', 'media'])

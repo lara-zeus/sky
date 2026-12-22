@@ -17,9 +17,15 @@ trait SearchHelpers
          * @var Post $item
          */
         foreach ($collection as $item) {
-            $item->title = $this->parsing($item->title, [$search]);
-            $item->content = $this->parsing($item->content, [$search]);
-            $item->description = $this->parsing($item->description, [$search]);
+            $item->title = $this->parsing(e($item->title), [$search]);
+
+            if (is_string($item->content)) {
+                $item->content = $this->parsing($item->content, [$search]);
+            }
+
+            if ($item->description !== null) {
+                $item->description = $this->parsing(e($item->description), [$search]);
+            }
         }
 
         return $collection;
@@ -44,10 +50,11 @@ trait SearchHelpers
         $pattern = [];
 
         foreach ($replace as $k => $fword) {
-            $pattern[] = '/\b(' . $fword . ')(?!>)\b/i';
-            $replace[$k] = sprintf('<span class="%s">$1</span>', config('zeus-sky.searchResultHighlightCssClass'));
+            $escapedWord = preg_quote((string) $fword, '/');
+            $pattern[] = '/\b(' . $escapedWord . ')(?!>)\b/i';
+            $replace[$k] = sprintf('<span class="%s">$1</span>', e((string) config('zeus-sky.searchResultHighlightCssClass')));
         }
 
-        return preg_replace($pattern, $replace, $content);
+        return preg_replace($pattern, $replace, $content) ?? $content;
     }
 }

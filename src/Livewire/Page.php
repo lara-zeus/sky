@@ -21,7 +21,6 @@ class Page extends Component
 
     public function render(): View
     {
-        $this->setSeo();
         if ($this->page->status->value !== 'publish' && ! $this->page->require_password) {
             abort_if(! auth()->check(), 404);
             abort_if($this->page->user_id !== auth()->user()->id, 401);
@@ -33,10 +32,16 @@ class Page extends Component
                 ->layout(config('zeus.layout'));
         }
 
+        $this->setSeo();
+
         return view(app('skyTheme') . '.page')
             ->with([
                 'post' => $this->page,
-                'children' => config('zeus-sky.models.Post')::with('parent')->where('parent_id', $this->page->id)->get(),
+                'children' => config('zeus-sky.models.Post')::with('parent')
+                    ->where('parent_id', $this->page->id)
+                    ->where('status', 'publish')
+                    ->whereDate('published_at', '<=', now())
+                    ->get(),
             ])
             ->layout(config('zeus.layout'));
     }
@@ -52,7 +57,7 @@ class Page extends Component
             ->withUrl()
             ->twitter();
 
-        if (! $this->page->getMedia('posts')->isEmpty()) {
+        if (! $this->page->getMedia('pages')->isEmpty()) {
             seo()->image($this->page->getFirstMediaUrl('pages'));
         }
     }

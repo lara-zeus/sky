@@ -18,9 +18,7 @@ class Post extends Component
 
     public function render(): View
     {
-        $this->setSeo();
-
-        if ($this->post->status->value !== 'publish' && $this->post->require_password) {
+        if ($this->post->status->value !== 'publish' && ! $this->post->require_password) {
             abort_if(! auth()->check(), 404);
             abort_if($this->post->user_id !== auth()->user()->id, 401);
         }
@@ -28,6 +26,8 @@ class Post extends Component
             return view(app('skyTheme') . '.partial.password-form')
                 ->layout(config('zeus.layout'));
         }
+
+        $this->setSeo();
 
         return view(app('skyTheme') . '.post')
             ->with('post', $this->post)

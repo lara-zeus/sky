@@ -2,6 +2,16 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.2.0 - 2026-12-22
+
+### What's Changed
+
+* fix: improve post and page visibility handling and test coverage by @atmonshi in https://github.com/lara-zeus/sky/pull/289
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/288
+* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/287
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.1.3...v5.2.0
+
 ## v5.1.3 - 2026-12-09
 
 ### What's Changed
@@ -14,7 +24,7 @@ All notable changes to `sky` will be documented in this file
 
 ### What's Changed
 
-* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/284
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/284
 * fix(lang): sync Arabic translations with English by @atmonshi in https://github.com/lara-zeus/sky/pull/285
 
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.1.1...v5.1.2
@@ -24,9 +34,9 @@ All notable changes to `sky` will be documented in this file
 ### What's Changed
 
 * chore: align docs structure and cleanup by @atmonshi in https://github.com/lara-zeus/sky/pull/264
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/267
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/266
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/265
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/267
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/266
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/265
 * fix get the content in posts and pages by @atmonshi in https://github.com/lara-zeus/sky/pull/268
 
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.0.0...v5.0.1
@@ -36,7 +46,7 @@ All notable changes to `sky` will be documented in this file
 ### What's Changed
 
 * add support for filament 5
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/258
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/258
 
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/v4.1.2...v5.0.0
 
@@ -44,11 +54,11 @@ All notable changes to `sky` will be documented in this file
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/258
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/258
 * fix if content is array like RichEditor by @atmonshi in https://github.com/lara-zeus/sky/pull/262
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/257
-* Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/260
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/261
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/257
+* Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/260
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/261
 
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/v4.1.2...v4.2.0
 
@@ -76,9 +86,9 @@ All notable changes to `sky` will be documented in this file
 
 #### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/252
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/251
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/lara-zeus/sky/pull/250
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/252
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/251
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/lara-zeus/sky/pull/250
 * refactor the localization to php files by @atmonshi in https://github.com/lara-zeus/sky/pull/254
 
 ### ⚠️ if you have custom translation, this will be a breaking change for you, please republish the translation files.
@@ -677,7 +687,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 ## 2.3.5 - 2022-11-11
 ### What's Changed
 - Add prose classes by @atmonshi in https://github.com/lara-zeus/sky/pull/60
-
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.4...2.3.5
 
 ## 2.3.4 - 2022-11-08

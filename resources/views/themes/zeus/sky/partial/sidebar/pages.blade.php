@@ -8,7 +8,7 @@
                         @if($post->image('pages') !== null)
                             <img alt="{{ $post->title }}" src="{{ $post->image('pages') }}" class="h-6 w-6 shadow-md rounded-[2rem] rounded-bl-none z-0 object-cover"/>
                         @endif
-                        <div class="w-full text-lg">{!! $post->title !!}</div>
+                        <div class="w-full text-lg">{!! str($post->title)->sanitizeHtml() !!}</div>
                     </div>
                 </a>
             @endforeach

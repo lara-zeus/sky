@@ -26,7 +26,15 @@
                                 </a>
                             </h5>
                             <div class="pb-4 px-6 prose dark:prose-invert max-w-none">
-                                {!! $faq->answer !!}
+                                @php
+                                    $answer = $faq->answer;
+                                    $answerHtml = filled($answer)
+                                        ? \Filament\Forms\Components\RichEditor\RichContentRenderer::make($answer)->toHtml()
+                                        : '';
+                                @endphp
+                                @if (filled($answerHtml))
+                                    {!! str($answerHtml)->sanitizeHtml() !!}
+                                @endif
                             </div>
                         </div>
                     @endforeach

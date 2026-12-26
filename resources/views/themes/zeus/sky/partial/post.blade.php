@@ -10,11 +10,11 @@
         </div>
         <aside class="mt-2">
             <a href="{{ route('post',$post->slug) }}" class="text-2xl md:text-3xl font-bold text-gray-700 dark:text-gray-200 hover:underline">
-                {!! $post->title !!}
+                {!! str($post->title)->sanitizeHtml() !!}
             </a>
             @if($post->description !== null)
                 <p class="mt-2 text-gray-600 dark:text-gray-200">
-                    {!! $post->description !!}
+                    {!! str($post->description)->sanitizeHtml() !!}
                 </p>
             @endif
         </aside>

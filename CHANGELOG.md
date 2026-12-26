@@ -2,6 +2,15 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.2.2 - 2026-12-26
+
+### What's Changed
+
+* chore: switch dependabot-auto-merge to pull_request trigger by @atmonshi in https://github.com/lara-zeus/sky/pull/291
+* fix(nav): handle missing or deleted records in RenderNavItem by @atmonshi in https://github.com/lara-zeus/sky/pull/292
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.2.1...v5.2.2
+
 ## v5.2.1 - 2026-12-22
 
 ### What's Changed
@@ -697,7 +706,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 - Add prose classes by @atmonshi in https://github.com/lara-zeus/sky/pull/60
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.4...2.3.5
 ## 2.3.4 - 2022-11-08
-
 ### What's Changed
 
 - Bump dependabot/fetch-metadata from 1.3.4 to 1.3.5 by @dependabot in https://github.com/lara-zeus/sky/pull/58

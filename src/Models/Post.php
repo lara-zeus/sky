@@ -127,10 +127,18 @@ class Post extends Model implements HasMedia
 
     public function getContent(): string
     {
+        if ($this->content === null) {
+            return '';
+        }
+
         if (is_array($this->content)) {
             $content = RichContentRenderer::make($this->content)->toHtml();
         } else {
             $content = $this->content;
+        }
+
+        if ($content === '') {
+            return '';
         }
 
         return $this->parseContent(config('zeus-sky.editor')::render($content));

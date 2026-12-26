@@ -284,11 +284,22 @@ it('covers UniqueTranslationRule and Editors', function (): void {
     expect($validatorPass->fails())->toBeFalse();
 
     expect(RichEditor::component())->toBeInstanceOf(FilamentRichEditor::class);
-    expect(RichEditor::render('<script>alert(1)</script>hello'))->toBe('>alert(1)</script>hello');
+    expect(RichEditor::render('<p>hello</p><script>alert(1)</script><img src="x" onerror="alert(1)"><a href="javascript:alert(1)">link</a>'))
+        ->toContain('<p>hello</p>')
+        ->not->toContain('<script')
+        ->not->toContain('onerror')
+        ->not->toContain('javascript:');
 
     expect(MarkdownEditor::component())->toBeInstanceOf(FilamentMarkdownEditor::class);
     expect(MarkdownEditor::render('# Hello'))->toContain('<h1>Hello</h1>');
 
     expect(TinyEditor::component())->toBeInstanceOf(Textarea::class);
     expect(TinyEditor::render('<p>Hi</p>'))->toBe('<p>Hi</p>');
+});
+
+it('returns empty string from Post::getContent when content is null', function (): void {
+    $post = new Post;
+    $post->content = null;
+
+    expect($post->getContent())->toBe('');
 });

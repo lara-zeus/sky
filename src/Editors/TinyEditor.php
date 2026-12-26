@@ -24,8 +24,7 @@ class TinyEditor implements ContentEditor
     public static function render(string $content): string
     {
         if (class_exists(TinyEditorAlias::class)) {
-            return str(html_entity_decode($content))
-                ->replace(['prompt(', 'eval(', '&lt;script', '<script'], '');
+            return str(html_entity_decode($content))->sanitizeHtml()->toString();
         }
 
         return $content;

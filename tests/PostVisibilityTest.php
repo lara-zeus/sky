@@ -399,3 +399,36 @@ it('blocks guests and non-authors from viewing published posts and pages with fu
         ->assertOk()
         ->assertSee("Scheduled {$postType}");
 })->with(['post', 'page']);
+
+it('sanitizes unsafe html in post title and description while preserving search highlights', function (): void {
+    Post::create([
+        'user_id' => 1,
+        'title' => 'Safe Title <script>alert(1)</script>',
+        'slug' => 'safe-title-post',
+        'description' => 'Safe desc <img src="x" onerror="alert(1)">',
+        'content' => '<p>Body</p>',
+        'post_type' => 'post',
+        'status' => 'publish',
+        'published_at' => now()->subDay(),
+    ]);
+
+    Post::create([
+        'user_id' => 1,
+        'title' => 'Sidebar Page <script>alert(2)</script>',
+        'slug' => 'sidebar-page-xss',
+        'description' => null,
+        'content' => '<p>Page body</p>',
+        'post_type' => 'page',
+        'status' => 'publish',
+        'published_at' => now()->subDay(),
+    ]);
+
+    get(route('blogs'))
+        ->assertOk()
+        ->assertSee('Safe Title')
+        ->assertSee('Safe desc')
+        ->assertSee('Sidebar Page')
+        ->assertDontSee('<script>alert(1)</script>', false)
+        ->assertDontSee('<script>alert(2)</script>', false)
+        ->assertDontSee('onerror', false);
+});

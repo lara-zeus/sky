@@ -13,6 +13,7 @@ use LaraZeus\Sky\Filament\Fields\NavigationSelect;
 use LaraZeus\Sky\Models\Library;
 use LaraZeus\Sky\Models\Navigation;
 use LaraZeus\Sky\Models\Post;
+use LaraZeus\Sky\Models\Tag;
 use LaraZeus\Sky\SkyPlugin;
 
 use function Pest\Laravel\artisan;
@@ -125,6 +126,81 @@ it('covers RenderNavItem for page, post, library, and external links', function 
         ->and($postHtml)->toContain(route('post', $post))
         ->and($libHtml)->toContain(route('library.tag', $tag->slug))
         ->and($extHtml)->toContain('https://example.com')->toContain('_blank');
+});
+
+it('returns empty string for missing or deleted RenderNavItem targets', function (string $type, string $idKey): void {
+    $html = RenderNavItem::render([
+        'type' => $type,
+        'label' => 'Missing',
+        'data' => [$idKey => 999999],
+    ], 'nav-link');
+
+    expect($html)->toBe('');
+})->with([
+    'page-link' => ['page-link', 'page_id'],
+    'page_link' => ['page_link', 'page_id'],
+    'post-link' => ['post-link', 'post_id'],
+    'post_link' => ['post_link', 'post_id'],
+    'library-link' => ['library-link', 'library_id'],
+    'library_link' => ['library_link', 'library_id'],
+]);
+
+it('renders RenderNavItem library-link cleanly when tag has no library items', function (): void {
+    $tag = new Tag;
+    $tag->name = ['en' => 'Empty Library'];
+    $tag->slug = ['en' => 'empty-library'];
+    $tag->type = 'library';
+    $tag->save();
+
+    $html = RenderNavItem::render([
+        'type' => 'library-link',
+        'label' => 'Empty Lib',
+        'data' => ['library_id' => $tag->id],
+    ], 'nav-link');
+
+    expect($html)->toContain('<a class="nav-link border-transparent"')
+        ->toContain('href="' . route('library.tag', $tag->slug) . '"')
+        ->toContain('Empty Lib');
+});
+
+it('renders RenderNavItem underscore variants and external link without url', function (): void {
+    $page = Post::create([
+        'user_id' => 1,
+        'title' => 'Underscore Page',
+        'slug' => 'underscore-page',
+        'content' => 'Page body',
+        'post_type' => 'page',
+        'status' => 'publish',
+        'published_at' => now()->subDay(),
+    ]);
+
+    $post = Post::create([
+        'user_id' => 1,
+        'title' => 'Underscore Post',
+        'slug' => 'underscore-post',
+        'content' => 'Post body',
+        'post_type' => 'post',
+        'status' => 'publish',
+        'published_at' => now()->subDay(),
+    ]);
+
+    $library = Library::create([
+        'slug' => 'underscore-lib',
+        'title' => 'Underscore Lib',
+        'type' => 'FILE',
+    ]);
+    $library->syncTagsWithType(['underscore-guides'], 'library');
+    $tag = $library->tags()->first();
+
+    $pageHtml = RenderNavItem::render(['type' => 'page_link', 'label' => 'Page', 'data' => ['page_id' => $page->id]], 'nav-link');
+    $postHtml = RenderNavItem::render(['type' => 'post_link', 'label' => 'Post', 'data' => ['post_id' => $post->id]], 'nav-link');
+    $libHtml = RenderNavItem::render(['type' => 'library_link', 'label' => 'Lib', 'data' => ['library_id' => $tag->id]], 'nav-link');
+    $extHtml = RenderNavItem::render(['type' => 'external-link', 'label' => 'Fallback', 'data' => []], 'nav-link');
+
+    expect($pageHtml)->toContain(route('page', $page))
+        ->and($postHtml)->toContain(route('post', $post))
+        ->and($libHtml)->toContain(route('library.tag', $tag->slug))
+        ->and($extHtml)->toContain('href=""')->toContain('Fallback');
 });
 
 it('covers BoltParser and NavigationSelect', function (): void {

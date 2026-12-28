@@ -15,6 +15,11 @@ class SkyResource extends Resource
         return SkyPlugin::get()->getNavigationGroupLabel();
     }
 
+    public static function getNavigationSort(): ?int
+    {
+        return SkyPlugin::get()->getNavigationSort(static::class, static::$navigationSort);
+    }
+
     public static function shouldRegisterNavigation(): bool
     {
         return SkyPlugin::get()->isResourceVisible(static::class);

@@ -36,7 +36,7 @@
         "spatie/laravel-sluggable": "^6.0",
         "spatie/laravel-tags": "^4.6",
         "lara-zeus/core": "^5.0",
-        "lara-zeus/filament-plugin-tools": "^3.0.3"
+        "lara-zeus/filament-plugin-tools": "^3.1.2"
     },
     "require-dev": {
         "phpstan/extension-installer": "^1.4",

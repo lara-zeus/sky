@@ -74,3 +74,37 @@ it('can swap a resource via config', function (): void {
         ->toContain(CustomPostResource::class)
         ->not->toContain(PostResource::class);
 });
+
+it('preserves default navigation sort on all resources', function (): void {
+    registerSkyPanel(SkyPlugin::make());
+
+    expect(PostResource::getNavigationSort())->toBe(1)
+        ->and(PageResource::getNavigationSort())->toBe(2)
+        ->and(FaqResource::getNavigationSort())->toBe(3)
+        ->and(LibraryResource::getNavigationSort())->toBe(4)
+        ->and(TagResource::getNavigationSort())->toBe(5)
+        ->and(NavigationResource::getNavigationSort())->toBe(99);
+});
+
+it('can customize navigation sort with an int, class map, or closure', function (): void {
+    registerSkyPanel(SkyPlugin::make()->navigationSort(42));
+
+    expect(PostResource::getNavigationSort())->toBe(42)
+        ->and(NavigationResource::getNavigationSort())->toBe(42);
+
+    registerSkyPanel(SkyPlugin::make()->navigationSort([
+        PostResource::class => 10,
+        TagResource::class => 20,
+    ]));
+
+    expect(PostResource::getNavigationSort())->toBe(10)
+        ->and(TagResource::getNavigationSort())->toBe(20)
+        ->and(PageResource::getNavigationSort())->toBe(2);
+
+    registerSkyPanel(SkyPlugin::make()->navigationSort(
+        fn (?string $resource): ?int => $resource === FaqResource::class ? 7 : null
+    ));
+
+    expect(FaqResource::getNavigationSort())->toBe(7)
+        ->and(PostResource::getNavigationSort())->toBe(1);
+});

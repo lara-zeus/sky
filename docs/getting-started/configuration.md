@@ -59,6 +59,20 @@ SkyPlugin::make()
     ->hideNavigationBadges(resource: LaraZeus\Sky\Resources::CollectionResource)
     ->showNavigationBadges(resource: LaraZeus\Sky\Resources::CollectionResource)
 
+    // customize navigation sort (int, resource class map, or closure)
+    ->navigationSort([
+        PostResource::class => 1,
+        PageResource::class => 2,
+        FaqResource::class => 3,
+        LibraryResource::class => 4,
+        TagResource::class => 5,
+        NavigationResource::class => 99,
+    ])
+    // or a single int for all resources:
+    // ->navigationSort(10)
+    // or a closure:
+    // ->navigationSort(fn (?string $resource) => $resource === PostResource::class ? 1 : 50)
+
 ```
 
 ## Customize Filament Resources

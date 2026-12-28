@@ -11,6 +11,7 @@ use LaraZeus\FilamentPluginTools\Concerns\CanHideResources;
 use LaraZeus\FilamentPluginTools\Concerns\HasEnums;
 use LaraZeus\FilamentPluginTools\Concerns\HasModels;
 use LaraZeus\FilamentPluginTools\Concerns\HasNavigationGroupLabel;
+use LaraZeus\FilamentPluginTools\Concerns\HasNavigationSort;
 use LaraZeus\FilamentPluginTools\Concerns\HasResources;
 use LaraZeus\FilamentPluginTools\Concerns\HasRouteNamePrefix;
 use LaraZeus\FilamentPluginTools\Concerns\HasUploads;
@@ -30,6 +31,7 @@ final class SkyPlugin implements Plugin
     use HasEnums;
     use HasModels;
     use HasNavigationGroupLabel;
+    use HasNavigationSort;
     use HasResources;
     use HasRouteNamePrefix;
     use HasUploads;

@@ -2,6 +2,14 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.2.5 - 2026-12-28
+
+### What's Changed
+
+* feat: integrate HasNavigationSort into SkyPlugin by @atmonshi in https://github.com/lara-zeus/sky/pull/296
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.2.4...v5.2.5
+
 ## v5.2.4 - 2026-12-26
 
 ### What's Changed
@@ -728,7 +736,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 - add unique() constraint to slug fields by @thyseus in https://github.com/lara-zeus/sky/pull/57
 - ensure only posts with status 'publish' are being shown in public by @thyseus in https://github.com/lara-zeus/sky/pull/56
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.3...2.3.4
-
 ## 2.3.3 - 2022-10-28
 
 ### What's Changed

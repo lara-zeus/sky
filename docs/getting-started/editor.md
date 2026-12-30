@@ -36,6 +36,21 @@ MarkdownEditor::make('content')
     ->fileAttachmentsVisibility('private')
 ```
 
+### Embedding Bolt Forms (Custom Block)
+
+When `lara-zeus/bolt` is installed and you are using the default `RichEditor`, Sky automatically registers the **Bolt Form** custom block (`LaraZeus\Sky\Filament\RichEditor\CustomBlocks\BoltFormBlock`) so editors can pick and embed forms directly from the toolbar without typing `<bolt>slug</bolt>`.
+
+The custom block is only visible when `lara-zeus/bolt` is installed. To disable it in a panel, call `boltFormBlock(false)` on the `SkyPlugin`:
+
+```php
+use LaraZeus\Sky\SkyPlugin;
+
+SkyPlugin::make()
+    ->boltFormBlock(false)
+```
+
+> **Legacy note:** The `<bolt>slug</bolt>` tag handled by `BoltParser` is kept for backwards compatibility with existing content and non-`RichEditor` editors, and is scheduled for removal in **v6**.
+
 ### adding new editor
 
 you can add any editor available in [filament plugin directory](https://filamentphp.com/plugins)

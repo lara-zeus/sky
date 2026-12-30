@@ -12,7 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use LaraZeus\Bolt\Facades\Bolt;
 use LaraZeus\Sky\Enums\PostStatus;
+use LaraZeus\Sky\Filament\RichEditor\CustomBlocks\BoltFormBlock;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Tags\HasTags;
@@ -132,10 +134,24 @@ class Post extends Model implements HasMedia
         }
 
         if (is_array($this->content)) {
-            $content = RichContentRenderer::make($this->content)->toHtml();
-        } else {
-            $content = $this->content;
+            $renderer = RichContentRenderer::make($this->content);
+
+            if (class_exists(Bolt::class)) {
+                $renderer->customBlocks([
+                    BoltFormBlock::class,
+                ]);
+            }
+
+            $content = $renderer->toHtml();
+
+            if ($content === '') {
+                return '';
+            }
+
+            return $this->parseContent($content);
         }
+
+        $content = $this->content;
 
         if ($content === '') {
             return '';

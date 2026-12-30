@@ -2,6 +2,14 @@
 
 All notable changes to `sky` will be documented in this file
 
+## v5.3.0 - 2026-12-30
+
+### What's Changed
+
+* fix: prevent XSS in BoltParser and add BoltFormBlock custom block by @atmonshi in https://github.com/lara-zeus/sky/pull/297
+
+**Full Changelog**: https://github.com/lara-zeus/sky/compare/v5.2.5...v5.3.0
+
 ## v5.2.5 - 2026-12-28
 
 ### What's Changed
@@ -737,7 +745,6 @@ Of course, it will be visible only if you install Sky with Bolt :)
 - ensure only posts with status 'publish' are being shown in public by @thyseus in https://github.com/lara-zeus/sky/pull/56
 **Full Changelog**: https://github.com/lara-zeus/sky/compare/2.3.3...2.3.4
 ## 2.3.3 - 2022-10-28
-
 ### What's Changed
 
 - s/$getRecord/$getRecord() by @thyseus in https://github.com/lara-zeus/sky/pull/54

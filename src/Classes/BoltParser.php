@@ -6,24 +6,35 @@ use Illuminate\Support\Facades\Blade;
 use LaraZeus\Bolt\BoltPlugin;
 use LaraZeus\Bolt\Facades\Bolt;
 
+/**
+ * @todo Remove BoltParser in v6. Use LaraZeus\Sky\Filament\RichEditor\CustomBlocks\BoltFormBlock for RichEditor instead.
+ */
 class BoltParser
 {
     public function __invoke(string $content): string
     {
-        if (class_exists(Bolt::class)) {
-            $content = html_entity_decode($content);
-            preg_match('/<bolt>(.*?)<\/bolt>/s', $content, $bolt);
-            if (isset($bolt[1])) {
-                $formSlug = trim($bolt[1]);
-                // @phpstan-ignore-next-line
-                $checkForm = BoltPlugin::getModel('Form')::where('slug', $formSlug)->first();
-                if ($checkForm !== null) {
-                    $boltComponent = Blade::render('@push("styles") @filamentStyles @endpush <livewire:bolt.fill-form inline="true" slug="' . $formSlug . '" />');
-                    $content = str_replace('<bolt>' . $formSlug . '</bolt>', $boltComponent, $content);
-                }
-            }
+        if (! class_exists(Bolt::class)) {
+            return $content;
         }
 
-        return $content;
+        return (string) preg_replace_callback(
+            '/(?:<bolt>|&lt;bolt&gt;)(.*?)(?:<\/bolt>|&lt;\/bolt&gt;)/s',
+            function (array $matches): string {
+                $formSlug = trim(html_entity_decode($matches[1]));
+
+                // @phpstan-ignore-next-line
+                $checkForm = BoltPlugin::getModel('Form')::where('slug', $formSlug)->first();
+
+                if ($checkForm === null) {
+                    return $matches[0];
+                }
+
+                return Blade::render(
+                    '@push("styles") @filamentStyles @endpush <livewire:bolt.fill-form :inline="true" :slug="$slug" />',
+                    ['slug' => $checkForm->slug],
+                );
+            },
+            $content,
+        );
     }
 }

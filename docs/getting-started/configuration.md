@@ -178,6 +178,9 @@ return [
         'PostStatus' => \LaraZeus\Sky\Enums\PostStatus::class,
     ],
     
+    // Legacy parser kept for existing `<bolt>slug</bolt>` content (scheduled for removal in v6).
+    // For RichEditor, use the built-in Bolt Form custom block (auto-enabled when lara-zeus/bolt is installed).
+    // Disable it per panel with: SkyPlugin::make()->boltFormBlock(false)
     'parsers' => [
         \LaraZeus\Sky\Classes\BoltParser::class,
     ],

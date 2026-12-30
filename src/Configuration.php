@@ -6,6 +6,7 @@ use Closure;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Support\Str;
+use LaraZeus\Bolt\Facades\Bolt;
 
 trait Configuration
 {
@@ -33,6 +34,8 @@ trait Configuration
     protected bool $hasTagResource = true;
 
     protected bool $hasNavigationResource = true;
+
+    protected bool $hasBoltFormBlock = true;
 
     protected array $itemTypes = [];
 
@@ -112,6 +115,22 @@ trait Configuration
     public function hasNavigationResource(): bool
     {
         return $this->hasNavigationResource;
+    }
+
+    public function boltFormBlock(bool $condition = true): static
+    {
+        $this->hasBoltFormBlock = $condition;
+
+        return $this;
+    }
+
+    public function hasBoltFormBlock(): bool
+    {
+        if (! $this->hasBoltFormBlock) {
+            return false;
+        }
+
+        return class_exists(Bolt::class);
     }
 
     public function libraryTypes(array $types): static
